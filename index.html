@@ -5,13 +5,14 @@
     <title>ユーザー登録フォーム</title>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
+
   <body class="bg-gray-100 flex items-center justify-center min-h-screen">
     <div class="bg-white rounded-lg shadow p-8 w-full max-w-md">
       <h1 class="text-xl font-bold mb-6">ユーザー登録</h1>
 
       <form id="signupForm" class="space-y-4" novalidate>
         <div>
-          <label for="name" class=" text-sm font-medium text-gray-700 mb-1">
+          <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
             お名前
           </label>
           <input
@@ -22,6 +23,8 @@
             placeholder="山田太郎"
           >
         </div>
+
+        <p id="message1" class="text-sm font-medium"></p>
 
         <div>
           <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
@@ -36,6 +39,8 @@
           >
         </div>
 
+        <p id="message2" class="text-sm font-medium"></p>
+
         <div>
           <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
             パスワード（8文字以上）
@@ -49,6 +54,8 @@
           >
         </div>
 
+        <p id="message3" class="text-sm font-medium"></p>
+
         <div class="flex items-center gap-2">
           <input type="checkbox" id="agree">
           <label for="agree" class="text-sm text-gray-700">
@@ -56,7 +63,8 @@
           </label>
         </div>
 
-        <p id="message" class="text-sm font-medium"></p>
+        <p id="message4" class="text-sm font-medium"></p>
+        <p id="message5" class="text-sm font-medium"></p>
 
         <button
           type="submit"
@@ -69,10 +77,21 @@
 
     <script>
       const form = document.getElementById("signupForm");
-      const message = document.getElementById("message");
+      const message1 = document.getElementById("message1");
+      const message2 = document.getElementById("message2");
+      const message3 = document.getElementById("message3");
+      const message4 = document.getElementById("message4");
+      const message5 = document.getElementById("message5");
+
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
+
+        message1.textContent = "";
+        message2.textContent = "";
+        message3.textContent = "";
+        message4.textContent = "";
+        message5.textContent = "";
 
         const name = document.getElementById("name").value.trim();   
         const email = document.getElementById("email").value.trim();
@@ -80,32 +99,32 @@
         const agree = document.getElementById("agree").checked;
 
         if (name === "") {
-          message.textContent = "お名前を入力してください";
-          message.className = "text-sm font-medium text-red-500";
+          message1.textContent = "お名前を入力してください";
+          message1.className = "text-sm font-medium text-red-500";
           return;
         }
 
         if (email === "") {
-          message.textContent = "メールアドレスを入力してください";
-          message.className = "text-sm font-medium text-red-500";
+          message2.textContent = "メールアドレスを入力してください";
+          message2.className = "text-sm font-medium text-red-500";
           return;
         }
 
         if (password.length < 8) {
-          message.textContent = "パスワードは8文字以上で入力してください";
-          message.className = "text-sm font-medium text-red-500";
+          message3.textContent = "パスワードは8文字以上で入力してください";
+          message3.className = "text-sm font-medium text-red-500";
           return;
         }
 
         if (!agree) {
-          message.textContent = "利用規約に同意してください";
-          message.className = "text-sm font-medium text-red-500";
+          message4.textContent = "利用規約に同意してください";
+          message4.className = "text-sm font-medium text-red-500";
           return;
         }
 
-        // すべてOKなら成功メッセージ
-        message.textContent = "登録完了！ようこそ、" + name + " さん！";
-        message.className = "text-sm font-medium text-green-600";
+        message5.textContent = "登録完了！ようこそ、" + name + " さん！";
+        message5.className = "text-sm font-medium text-green-600";
+        
       });
     </script>
   </body>
